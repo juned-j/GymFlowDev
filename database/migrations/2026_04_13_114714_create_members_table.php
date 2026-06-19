@@ -10,16 +10,14 @@ return new class extends Migration {
         Schema::create('members', function (Blueprint $table) {
             $table->id();
 
-            $table->foreignId('tenant_id')->constrained()->cascadeOnDelete();
+            // Add ->nullable() here
+            $table->foreignId('tenant_id')->nullable()->constrained()->cascadeOnDelete();
             $table->foreignId('user_id')->constrained()->cascadeOnDelete();
 
             $table->decimal('height', 5, 2)->nullable();
             $table->decimal('weight', 5, 2)->nullable();
-
             $table->string('goal')->nullable();
-
             $table->enum('status', ['active', 'inactive'])->default('active');
-
             $table->timestamps();
         });
     }
