@@ -6,6 +6,7 @@ use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
 use Filament\Schemas\Schema;
+use Filament\Forms\Components\Repeater;
 
 class ExerciseForm
 {
@@ -17,7 +18,6 @@ class ExerciseForm
                 ->label('Exercise Name')
                 ->required()
                 ->maxLength(30),
-
             Select::make('muscle_group')
                 ->label('Muscle Group')
                 ->options([
@@ -31,7 +31,6 @@ class ExerciseForm
                     'full_body' => 'Full Body',
                 ])
                 ->required(),
-
             Select::make('equipment')
                 ->label('Equipment')
                 ->options([
@@ -44,11 +43,18 @@ class ExerciseForm
                     'resistance_band' => 'Resistance Band',
                 ])
                 ->searchable(),
-
             TextInput::make('video_url')
                 ->label('Demo Video URL')
                 ->url()
                 ->maxLength(255),
+            Repeater::make('description')
+                ->schema([
+                    Textarea::make('step')
+                        ->label('Step Instruction')
+                        ->required()
+                ])
+                ->createItemButtonLabel('Add Step')
+                ->collapsible()
 
         ]);
     }
